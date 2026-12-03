@@ -3,11 +3,6 @@
   "use strict";
 
   var KEY = "prereg-popup-hide-until";
-  try {
-    if (Number(window.localStorage.getItem(KEY)) > Date.now()) return;
-  } catch (e) {}
-  if (/[?&]nopopup\b/.test(window.location.search)) return;
-
   function track(name) {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: name, page_path: window.location.pathname });
@@ -23,9 +18,9 @@
       '<div class="prereg-pop__card">' +
       '<button type="button" class="prereg-pop__x" data-pop-close aria-label="닫기">&times;</button>' +
       '<div class="prereg-pop__head">' +
-      '<span class="prereg-pop__chip">EVENT</span>' +
+      '<span class="prereg-pop__chip">FIRST ONE &nbsp;/&nbsp; EVENT</span>' +
       '<h2 id="prereg-pop-title">사전고객등록 이벤트</h2>' +
-      '<p class="prereg-pop__gift"><span>사전고객등록 후 계약 시</span><strong>백화점상품권 30만원</strong></p>' +
+      '<p class="prereg-pop__gift"><span>사전고객등록 후 계약 시</span><strong>백화점상품권 <b>30</b>만원</strong></p>' +
       "</div>" +
       '<div class="prereg-pop__body">' +
       "<ul>" +
@@ -45,8 +40,9 @@
   }
 
   function open() {
+    if (document.querySelector(".prereg-pop")) return;
     var pop = build();
-    var lastFocus = document.activeElement;
+    var lastFocus = document.activeElement === document.body ? document.querySelector("[data-popup-open]") : document.activeElement;
     var prevOverflow = document.body.style.overflow;
     document.body.appendChild(pop);
     document.body.style.overflow = "hidden";
@@ -97,7 +93,18 @@
   }
 
   function start() {
-    window.setTimeout(open, 700);
+    document.querySelectorAll("[data-popup-open]").forEach(function (trigger) {
+      trigger.addEventListener("click", function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        open();
+      });
+    });
+    try {
+      if (Number(window.localStorage.getItem(KEY)) > Date.now()) return;
+    } catch (e) {}
+    if (/[?&]nopopup\b/.test(window.location.search)) return;
+    open();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
