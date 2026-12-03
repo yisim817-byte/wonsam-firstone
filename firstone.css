@@ -784,3 +784,4 @@ body .site-footer strong {
   main audio { max-width: 100%; }
   main .container { min-width: 0; overflow-wrap: anywhere; }
 }
+.chart-card canvas { max-width: 100%; }
