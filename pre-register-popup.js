@@ -1,8 +1,9 @@
-/* 사전고객등록 팝업 (홈 화면). "오늘 하루 보지 않기"는 이 브라우저에만 저장된다. */
+/* 사전고객등록 팝업. 홈은 열 때마다, 다른 페이지는 이번 방문에서 아직 못 봤을 때만 뜬다. "오늘 하루 보지 않기"는 이 브라우저에만 저장된다. */
 (function () {
   "use strict";
 
   var KEY = "prereg-popup-hide-until";
+  var SEEN = "prereg-popup-seen";
   function track(name) {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: name, page_path: window.location.pathname });
@@ -44,6 +45,9 @@
     var cta = pop.querySelector("[data-pop-cta]");
     cta.focus();
     track("pre_register_popup_open");
+    try {
+      window.sessionStorage.setItem(SEEN, "1");
+    } catch (e) {}
 
     function close() {
       document.removeEventListener("keydown", onKey);
@@ -97,6 +101,7 @@
     });
     try {
       if (Number(window.localStorage.getItem(KEY)) > Date.now()) return;
+      if (!/^\/(index\.html)?$/.test(window.location.pathname) && window.sessionStorage.getItem(SEEN)) return;
     } catch (e) {}
     if (/[?&]nopopup\b/.test(window.location.search)) return;
     open();
