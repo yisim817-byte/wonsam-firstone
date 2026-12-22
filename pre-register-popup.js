@@ -17,12 +17,19 @@
     wrap.innerHTML =
       '<div class="ws-pop">' +
       '<button class="ws-pop__x" type="button" data-pop-close aria-label="닫기">&times;</button>' +
-      '<span class="ws-chip">조만간 오픈 예정</span>' +
-      '<h2 id="ws-pop-t">오픈 소식,<br>먼저 받으세요.</h2>' +
-      "<p>사전고객등록을 하시면 오픈 일정이 정해지는 대로 먼저 안내드립니다.</p>" +
-      "<ul><li>개인 · 법인 모두 등록 가능</li><li>청약 · 계약 신청이 아닙니다</li></ul>" +
-      '<a class="ws-btn" href="/pre-register.html" data-pop-cta>사전고객 등록하기</a>' +
-      '<div class="ws-pop__foot"><button type="button" data-pop-today>오늘 하루 보지 않기</button><span>1833-3872</span></div>' +
+      '<div class="ws-pop__body">' +
+      '<span class="ws-pop__brand" aria-hidden="true">FIRST ONE</span>' +
+      '<span class="ws-pop__brand-ko">원삼 센트레빌 퍼스트원(가칭)</span>' +
+      '<h2 id="ws-pop-t">사전고객등록 안내</h2>' +
+      '<div class="ws-pop__visual"><small>GRAND OPEN</small><strong>COMING SOON</strong><span>조만간 오픈 예정</span></div>' +
+      '<p class="ws-pop__lead">오픈 소식을 먼저 받으세요</p>' +
+      '<p class="ws-pop__tiny">오픈 일정이 정해지는 대로 안내드립니다</p>' +
+      "<hr>" +
+      '<p class="ws-pop__sub">개인 · 법인 모두 등록 가능</p>' +
+      '<p class="ws-pop__text">사전고객등록은 청약 · 계약 신청이 아니며<br>비용이 들지 않습니다.<br>문의 1833-3872</p>' +
+      "</div>" +
+      '<div class="ws-pop__foot"><button type="button" data-pop-today>오늘 하루 보지 않기</button>' +
+      '<a class="ws-pop__go" href="/pre-register.html" data-pop-cta>사전고객 등록하기</a></div>' +
       "</div>";
     return wrap;
   }
