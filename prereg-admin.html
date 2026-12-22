@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>등록 대장</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="ws-renew.css">
+<style>
+[hidden]{display:none!important}
+.pa{max-width:1480px;margin:0 auto;padding:32px 20px 80px}
+.pa h1{font-family:var(--ws-serif);font-size:28px;margin:0 0 20px}
+.pa-login{max-width:360px}
+.pa .ws-form input,.pa .ws-form select,.pa textarea,.pa td select{width:100%;min-width:0;border:1px solid var(--ws-line);background:var(--ws-pure);color:var(--ws-ink);padding:10px;font:inherit;font-size:16px;border-radius:0}
+.pa .ws-form label{margin:0;font-size:13px}
+.pa .ws-form label input,.pa .ws-form label select{margin-top:6px}
+.pa-filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+.pa .pa-check{display:flex;gap:8px;align-items:center;min-height:44px}
+.pa .pa-check input{width:20px;height:20px;margin:0}
+.pa .ws-btn{padding:12px 18px}
+.pa-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}
+.pa-msg{min-height:1.7em;margin:12px 0;font-weight:600}
+.pa-msg.is-error{color:#A3261B}
+.pa table{width:100%;border-collapse:collapse;font-size:14px;background:var(--ws-white)}
+.pa th,.pa td{border:1px solid var(--ws-line);padding:8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.pa th{background:var(--ws-sand);font-size:13px;white-space:nowrap}
+.pa td select{min-width:88px}
+.pa textarea{display:block;min-width:160px;resize:vertical;font-size:14px}
+.pa td .ws-btn{margin-top:6px;padding:8px 14px;font-size:13px}
+@media (max-width:900px){
+  .pa thead{display:none}
+  .pa table,.pa tbody,.pa tr,.pa td{display:block;width:100%}
+  .pa tr{border:1px solid var(--ws-line);margin-bottom:14px}
+  .pa td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;border:0;border-bottom:1px solid var(--ws-line)}
+  .pa td::before{content:attr(data-label);font-weight:700;font-size:13px;color:var(--ws-mute)}
+  .pa textarea{min-width:0;font-size:16px}
+}
+</style>
+</head>
+<body class="ws">
+<main class="pa">
+  <h1>원삼 등록 대장</h1>
+  <form id="login" class="ws-form pa-login" hidden>
+    <label>비밀번호<input type="password" name="password" autocomplete="current-password" required></label>
+    <p><button class="ws-btn" type="submit">로그인</button></p>
+  </form>
+  <section id="book" hidden>
+    <form id="filter" class="ws-form pa-filter">
+      <label>시작일<input type="date" name="from"></label>
+      <label>종료일<input type="date" name="to"></label>
+      <label>사이트<select name="site"><option value="">전체</option></select></label>
+      <label>구분<select name="kind"><option value="">전체</option></select></label>
+      <label>상태<select name="status"><option value="">전체</option></select></label>
+      <label>이름 · 고유번호 · 전화 뒤 4자리<input type="search" name="q" maxlength="40"></label>
+      <label class="pa-check"><input type="checkbox" name="show_test">시험 등록 보기</label>
+      <button class="ws-btn" type="submit">찾기</button>
+    </form>
+    <div class="pa-tools">
+      <strong id="count"></strong>
+      <button id="csv" class="ws-btn ws-btn--ghost" type="button">CSV 내려받기</button>
+      <button id="logout" class="ws-btn ws-btn--ghost" type="button">로그아웃</button>
+    </div>
+    <table><thead><tr></tr></thead><tbody></tbody></table>
+  </section>
+  <p id="msg" class="pa-msg" role="status"></p>
+</main>
+<script>
+(function () {
+  "use strict";
+  var API = "https://jzmktahlrwtrtejjflrw.supabase.co/functions/v1/wonsam-prereg-admin";
+  var KEY = "wonsam_prereg_admin";
+  var SITE = { firstone: "wonsam-firstone.co.kr", regional: "용인원삼.kr", skwonsam: "skwonsam.site" };
+  var KIND = { personal: "사전고객등록 · 개인", corporate: "사전고객등록 · 법인", pre_interest: "개인 사전의향서", corporate_interest: "기업 의향서", corporate_request: "기업자료 요청", consult: "상담신청" };
+  var STATUS = { "new": "신규", called: "통화", visit: "방문", contract: "계약", hold: "보류", withdrawn: "철회" };
+  var SEND = { pending: "대기", sending: "보내는 중", sent: "보냄", failed: "실패", skipped: "안 보냄", uncertain: "확인 필요" };
+  var HEAD = ["접수시각", "구분", "사이트", "이름/회사", "연락처", "고유번호", "상태", "카톡", "메일", "문자", "내부 메모"];
+  var $ = function (id) { return document.getElementById(id); };
+  var rows = [];
+
+  function msg(text, isError) { $("msg").textContent = text || ""; $("msg").classList.toggle("is-error", Boolean(isError)); }
+  function show(loggedIn) { $("login").hidden = loggedIn; $("book").hidden = !loggedIn; }
+  function logout(text) { localStorage.removeItem(KEY); rows = []; draw(); show(false); msg(text, Boolean(text)); }
+  function call(body) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json", "x-admin-token": localStorage.getItem(KEY) || "" }, body: JSON.stringify(body) })
+      .then(function (r) {
+        return r.json().then(function (j) {
+          if (r.status === 401 && body.action !== "login") { logout("로그인이 필요합니다."); throw new Error("login"); }
+          return j;
+        });
+      });
+  }
+  function failed(e) { if (e.message !== "login" && e.message !== "handled") msg("연결하지 못했습니다. 잠시 뒤 다시 해 주세요.", true); }
+
+  function phone(d) { return d.replace(/^(02|\d{3})(\d+)(\d{4})$/, "$1-$2-$3"); }
+  function time(iso) { return new Date(iso).toLocaleString("sv-SE", { timeZone: "Asia/Seoul" }).slice(0, 16); }
+  function sendResult(row, channel) {
+    var m = row.wonsam_prereg_msg.filter(function (x) { return x.channel === channel; })[0]; // 서버가 최신순으로 준다
+    return m ? SEND[m.status] + (m.error_code ? " (" + m.error_code + ")" : "") : "-";
+  }
+  function cells(r) {
+    return [time(r.created_at), KIND[r.kind] + (r.is_test ? " [시험]" : ""), SITE[r.site], [r.name, r.company].filter(Boolean).join(" / "), phone(r.phone), r.receipt_no,
+      STATUS[r.status], sendResult(r, "kakao"), sendResult(r, "email"), sendResult(r, "sms"), r.memo_internal || ""];
+  }
+  function options(select, map) { Object.keys(map).forEach(function (k) { select.add(new Option(map[k], k)); }); }
+  function save(row, patch, done) {
+    msg("저장 중…");
+    return call(Object.assign({ action: "update", id: row.id }, patch)).then(function (j) {
+      if (j.ok) { done(); msg("저장했습니다."); } else { msg("저장하지 못했습니다.", true); throw new Error("handled"); }
+    });
+  }
+  function draw() {
+    var body = document.querySelector("tbody");
+    body.textContent = "";
+    rows.forEach(function (r) {
+      var tr = body.insertRow();
+      cells(r).forEach(function (text, i) {
+        var td = tr.insertCell(), box = document.createElement("div");
+        td.setAttribute("data-label", HEAD[i]);
+        td.appendChild(box);
+        if (HEAD[i] === "상태") {
+          var s = document.createElement("select");
+          s.setAttribute("aria-label", r.receipt_no + " 상태");
+          options(s, STATUS); s.value = r.status;
+          s.onchange = function () { save(r, { status: s.value }, function () { r.status = s.value; }).catch(function (e) { s.value = r.status; failed(e); }); };
+          box.appendChild(s);
+        } else if (HEAD[i] === "내부 메모") {
+          var t = document.createElement("textarea"), b = document.createElement("button");
+          t.rows = 2; t.maxLength = 1000; t.value = text; t.setAttribute("aria-label", r.receipt_no + " 내부 메모");
+          b.type = "button"; b.className = "ws-btn ws-btn--ghost"; b.textContent = "메모 저장";
+          b.onclick = function () { var v = t.value; save(r, { memo: v }, function () { r.memo_internal = v.trim(); }).catch(failed); };
+          box.append(t, b);
+        } else box.textContent = text;
+      });
+    });
+  }
+  function load() {
+    var f = $("filter").elements;
+    msg("불러오는 중…");
+    return call({ action: "list", from: f.from.value, to: f.to.value, site: f.site.value, kind: f.kind.value, status: f.status.value, q: f.q.value, show_test: f.show_test.checked })
+      .then(function (j) {
+        if (!j.ok) return msg("불러오지 못했습니다.", true);
+        rows = j.rows; show(true); draw();
+        f.show_test.closest("label").hidden = j.preview;
+        $("count").textContent = rows.length + "건" + (j.total > rows.length ? " (전체 " + j.total + "건 중 최근 것만. 기간을 좁혀 주세요)" : "") + (j.preview ? " · 프리뷰: 시험 등록만" : "");
+        msg("");
+      }).catch(failed);
+  }
+  function csvCell(v) { v = String(v); if (/^\s*[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
+
+  options($("filter").elements.site, SITE); options($("filter").elements.kind, KIND); options($("filter").elements.status, STATUS);
+  HEAD.forEach(function (h) { var th = document.createElement("th"); th.scope = "col"; th.textContent = h; document.querySelector("thead tr").appendChild(th); });
+  $("filter").onsubmit = function (e) { e.preventDefault(); load(); };
+  $("logout").onclick = function () { logout(""); };
+  $("csv").onclick = function () {
+    var text = "\ufeff" + [HEAD].concat(rows.map(cells)).map(function (line) { return line.map(csvCell).join(","); }).join("\r\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+    a.download = "원삼_등록대장_" + time(Date.now()).slice(0, 10) + ".csv";
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  };
+  $("login").onsubmit = function (e) {
+    e.preventDefault();
+    var input = this.elements.password, button = this.querySelector("button");
+    button.disabled = true; msg("확인 중…");
+    call({ action: "login", password: input.value }).then(function (j) {
+      if (j.ok) { localStorage.setItem(KEY, j.token); input.value = ""; return load(); }
+      msg(j.reason === "locked" ? "5번 틀려 잠겼습니다. 15분 뒤 다시 해 주세요." : j.reason === "password" ? "비밀번호가 맞지 않습니다." : "로그인하지 못했습니다.", true);
+    }).catch(failed).then(function () { button.disabled = false; });
+  };
+  if (localStorage.getItem(KEY)) load(); else show(false);
+})();
+</script>
+</body>
+</html>
