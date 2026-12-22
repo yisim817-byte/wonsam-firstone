@@ -31,8 +31,8 @@ function showFormStatus(statusBox, message, isError) {
   if (!statusBox) return;
   statusBox.hidden = false;
   statusBox.textContent = message;
-  statusBox.style.color = isError ? "#b91c1c" : "var(--ink)";
-  statusBox.style.background = isError ? "#fef2f2" : "var(--bg)";
+  statusBox.style.color = isError ? "#8F4C1C" : "var(--ink)";
+  statusBox.style.background = isError ? "#F6F3EC" : "var(--bg)";
 }
 
 function lockSubmit(button, isLocked, loadingText, defaultText) {

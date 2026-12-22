@@ -1,4 +1,4 @@
-/* 사전고객등록 이벤트 팝업 (홈 화면). "오늘 하루 보지 않기"는 이 브라우저에만 저장된다. */
+/* 사전고객등록 팝업 (홈 화면). "오늘 하루 보지 않기"는 이 브라우저에만 저장된다. */
 (function () {
   "use strict";
 
@@ -10,37 +10,25 @@
 
   function build() {
     var wrap = document.createElement("div");
-    wrap.className = "prereg-pop";
+    wrap.className = "ws-pop-dim";
     wrap.setAttribute("role", "dialog");
     wrap.setAttribute("aria-modal", "true");
-    wrap.setAttribute("aria-labelledby", "prereg-pop-title");
+    wrap.setAttribute("aria-labelledby", "ws-pop-t");
     wrap.innerHTML =
-      '<div class="prereg-pop__card">' +
-      '<button type="button" class="prereg-pop__x" data-pop-close aria-label="닫기">&times;</button>' +
-      '<div class="prereg-pop__head">' +
-      '<span class="prereg-pop__chip">FIRST ONE &nbsp;/&nbsp; EVENT</span>' +
-      '<h2 id="prereg-pop-title">사전고객등록 이벤트</h2>' +
-      '<p class="prereg-pop__gift"><span>사전고객등록 후 계약 시</span><strong>백화점상품권 <b>30</b>만원</strong></p>' +
-      "</div>" +
-      '<div class="prereg-pop__body">' +
-      "<ul>" +
-      "<li>재가동 일정이 정해지면 안내</li>" +
-      "<li>상품권은 계약 후 7일 이내 지급</li>" +
-      "<li>개인·법인 모두 등록 가능</li>" +
-      "</ul>" +
-      '<a class="prereg-pop__cta" href="/pre-register.html" data-pop-cta>사전고객 등록하기</a>' +
-      '<p class="prereg-pop__note">등록만으로는 지급되지 않습니다. 청약·계약 신청이 아닙니다.</p>' +
-      "</div>" +
-      '<div class="prereg-pop__foot">' +
-      '<button type="button" data-pop-today>오늘 하루 보지 않기</button>' +
-      '<button type="button" data-pop-close>닫기</button>' +
-      "</div>" +
+      '<div class="ws-pop">' +
+      '<button class="ws-pop__x" type="button" data-pop-close aria-label="닫기">&times;</button>' +
+      '<span class="ws-chip">조만간 오픈 예정</span>' +
+      '<h2 id="ws-pop-t">오픈 소식,<br>먼저 받으세요.</h2>' +
+      "<p>사전고객등록을 하시면 오픈 일정이 정해지는 대로 먼저 안내드립니다.</p>" +
+      "<ul><li>개인 · 법인 모두 등록 가능</li><li>청약 · 계약 신청이 아닙니다</li></ul>" +
+      '<a class="ws-btn" href="/pre-register.html" data-pop-cta>사전고객 등록하기</a>' +
+      '<div class="ws-pop__foot"><button type="button" data-pop-today>오늘 하루 보지 않기</button><span>1833-3872</span></div>' +
       "</div>";
     return wrap;
   }
 
   function open() {
-    if (document.querySelector(".prereg-pop")) return;
+    if (document.querySelector(".ws-pop-dim")) return;
     var pop = build();
     var lastFocus = document.activeElement === document.body ? document.querySelector("[data-popup-open]") : document.activeElement;
     var prevOverflow = document.body.style.overflow;

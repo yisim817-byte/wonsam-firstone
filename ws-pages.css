@@ -1,0 +1,88 @@
+/* WS-1222-RENEW 하위 페이지 · 폼 · 확대 창 겉모습. 색은 ws-renew.css 의 변수만 쓴다. */
+.ws [hidden]{display:none!important}
+/* ws-renew.css 의 .ws a{color:inherit} 가 버튼 글자색을 덮으므로 다시 지정 */
+.ws a.ws-btn{color:var(--ws-pure)}
+.ws a.ws-btn--ghost{color:var(--ws-ink)}
+.ws a.ws-btn--ghost:hover{color:var(--ws-paper)}
+.ws a[href^="tel:"]{white-space:nowrap}
+/* 한글에는 Mono 를 쓰지 않는다 */
+.ws-chip,.ws-tag,.ws-table thead th,.ws-num small,.ws-map figcaption,.ws-map svg text{font-family:var(--ws-sans);letter-spacing:0}
+.ws-head{padding:48px 0 40px;border-bottom:2px solid var(--ws-ink)}
+.ws-head h1{font-size:38px;line-height:1.2;font-weight:800;letter-spacing:-.025em;margin:16px 0}
+.ws-head p{max-width:720px;color:var(--ws-ink2);margin:0}
+.ws-sec h2 + p{margin-top:0}
+.ws-sec h2:not(:first-child){margin-top:40px}
+.ws-sec .ws-lab + h2{margin-top:8px}
+.ws-sec h3{font-size:18px;font-weight:700;line-height:1.4;margin:24px 0 8px}
+.ws-sec p.ws-src{color:var(--ws-mute)}
+.ws-faq summary h3{display:inline;font-size:16px;margin:0}
+.ws-list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--ws-line)}
+.ws-list li{border-top:1px solid var(--ws-line);padding:12px 0}
+.ws-list a{text-underline-offset:4px}
+.ws-scroll{overflow-x:auto}
+.ws-table th[scope=row]{font-family:var(--ws-sans);font-size:14px;letter-spacing:0;padding:12px 12px 12px 0;border-top:1px solid var(--ws-line);vertical-align:top;width:120px;color:var(--ws-ink2)}
+.ws-table th[scope=row] + td{font-family:inherit;font-size:inherit;width:auto;color:inherit;white-space:normal}
+.ws-table--text td:first-child{font-family:inherit;width:auto}
+.ws-foot nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:24px}
+
+/* 위치도 · 확대 창 (script.js 가 is-open 을 붙인다) */
+.ws-plans{display:grid;grid-template-columns:1fr 1fr;gap:32px 24px;margin-top:24px}
+.ws-plans p{font-size:14px;color:var(--ws-ink2);margin:0 0 12px}
+.ws-plans figure{margin:0;border:1px solid var(--ws-line);background:var(--ws-white);cursor:zoom-in}
+.ws-plans figure:focus-visible{outline:2px solid var(--ws-ink);outline-offset:2px}
+.zoom-badge{display:block;font-size:12px;color:var(--ws-mute);padding:8px 12px;border-bottom:1px solid var(--ws-line)}
+.modal-open{overflow:hidden}
+.media-modal{display:none;position:fixed;inset:0;z-index:95;background:var(--ws-paper);overflow:auto;padding:64px 24px 24px}
+.media-modal.is-open{display:block}
+.media-modal__content{position:relative;max-width:1200px;margin:0 auto}
+.media-modal__close{position:fixed;top:12px;right:16px;min-height:40px;padding:8px 16px;background:var(--ws-paper);color:var(--ws-ink);border:1px solid var(--ws-ink);font:inherit;font-size:14px;cursor:pointer}
+.media-modal__caption{font-size:14px;color:var(--ws-mute)}
+
+/* 사전고객등록 폼 (class · name 은 pre-register.js 가 쓰므로 그대로) */
+.prereg-card{background:var(--ws-white);border:1px solid var(--ws-line);border-top:2px solid var(--ws-ink)}
+.ws-two > div.prereg-card{padding:24px;border-left:1px solid var(--ws-line);align-self:start}
+.prereg-card h2{margin-top:0}
+.prereg-segment{display:flex;border:0;margin:0 0 8px;padding:0}
+.prereg-segment legend{font-size:13px;font-weight:700;padding:0;margin-bottom:6px}
+.ws-form .prereg-segment label{flex:1;position:relative;margin:0;font-size:15px}
+.prereg-segment input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.prereg-segment span{display:block;text-align:center;padding:12px;border:1px solid var(--ws-line);background:var(--ws-pure)}
+.prereg-segment input:checked + span{border:2px solid var(--ws-ink);padding:11px}
+.prereg-segment input:focus-visible + span{outline:2px solid var(--ws-ink);outline-offset:2px}
+.prereg-field__label{display:block;margin-bottom:6px}
+.prereg-field__label b,.prereg-field-error,.prereg-status.is-error{color:var(--ws-copper-d)}
+.prereg-field__hint{display:block;font-size:12px;font-weight:400;color:var(--ws-mute);margin-top:6px}
+.prereg-field-error{display:block;font-size:13px;font-weight:700}
+.prereg-field-error:not(:empty){margin-top:6px}
+.ws-form input[aria-invalid=true]{border-color:var(--ws-copper-d)}
+.prereg-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.prereg-consents{margin:24px 0;border-top:1px solid var(--ws-line)}
+.prereg-consent{padding:12px 0;border-bottom:1px solid var(--ws-line);font-size:14px}
+.ws-form .prereg-consent label{display:flex;gap:8px;align-items:flex-start;margin:0;font-size:14px}
+.prereg-consent input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--ws-ink)}
+.prereg-consent summary{font-size:13px;color:var(--ws-mute);cursor:pointer;padding:8px 0 0 28px}
+.prereg-consent details p{font-size:13px;color:var(--ws-ink2)}
+.prereg-consent table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.prereg-consent th,.prereg-consent td{text-align:left;vertical-align:top;padding:8px 8px 8px 0;border-top:1px solid var(--ws-line)}
+.prereg-consent th{width:76px;font-weight:700}
+.prereg-submit{width:100%}
+.prereg-submit[disabled]{background:var(--ws-mute);border-color:var(--ws-mute);cursor:default}
+.prereg-status,.prereg-form-note{font-size:14px}
+.prereg-form-note{color:var(--ws-mute)}
+.prereg-steps{list-style:none;counter-reset:s;margin:24px 0;padding:0;border-bottom:1px solid var(--ws-line)}
+.prereg-steps li{counter-increment:s;position:relative;border-top:1px solid var(--ws-line);padding:16px 0 16px 48px}
+.prereg-steps li::before{content:"0" counter(s);position:absolute;left:0;top:18px;font-family:var(--ws-mono);font-size:14px;color:var(--ws-mute)}
+.prereg-steps strong,.prereg-steps span{display:block}
+.prereg-steps span{font-size:14px;color:var(--ws-ink2)}
+.prereg-done:focus{outline:none}
+.prereg-done__receipt{display:block;border:1px solid var(--ws-ink);padding:16px;margin:16px 0;font-weight:700}
+.prereg-done__receipt span{font-family:var(--ws-mono)}
+.prereg-done__actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+
+@media (max-width:900px){
+  .ws-head{padding:32px 0}
+  .ws-head h1{font-size:28px}
+  .ws-plans{grid-template-columns:1fr}
+  .ws-two > div.prereg-card{padding:20px 16px;border-top:2px solid var(--ws-ink)}
+  .media-modal{padding:64px 16px 16px}
+}
