@@ -1,9 +1,11 @@
-/* 사전고객등록 폼: 개인/법인 전환, 입력 검증, 운영자 이메일 접수(FormSubmit) */
+/* 사전고객등록 폼: 개인/법인 전환, 입력 검증, 등록 대장 저장 (WS-1222-PREREG)
+ * 대장(DB)에 저장되면 완료 화면을 보여준다. 카톡·메일·고객 문자는 서버가 뒤에서 보낸다. */
 (function () {
   "use strict";
 
-  // 접수 원본: 운영자 이메일. 환경변수 없이 동작하며, 사이트별 첫 접수 때 FormSubmit 활성화 메일을 1회 승인해야 한다.
-  var OWNER_ENDPOINT = "https://formsubmit.co/ajax/yisim817@gmail.com";
+  var ENDPOINT = "https://jzmktahlrwtrtejjflrw.supabase.co/functions/v1/wonsam-prereg-submit";
+  var CONSENT_VERSION = "WS-1222-PREREG";
+  var SITE_KEY = { "wonsam-firstone.co.kr": "firstone", "용인원삼.kr": "regional", "skwonsam.site": "skwonsam" };
 
   var form = document.getElementById("prereg-form");
   if (!form) return;
@@ -109,13 +111,13 @@
     return null;
   }
 
-  function utmString() {
+  function utmValues() {
     var params = new URLSearchParams(window.location.search);
-    var keep = [];
+    var out = {};
     ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (key) {
-      if (params.get(key)) keep.push(key + "=" + params.get(key));
+      if (params.get(key)) out[key] = params.get(key).slice(0, 120);
     });
-    return keep.join("&");
+    return out;
   }
 
   function track(name, params) {
@@ -171,36 +173,25 @@
     }
 
     var source = form.getAttribute("data-source") || window.location.hostname;
-    var receipt = makeReceipt();
-    var phone = onlyDigits(value("phone"));
-    var mail = {
-      _subject: "[사전고객등록·" + source + "] " + (type === "corporate" ? "법인 · " + value("company") + " " + value("manager") : "개인 · " + value("name")) + " (" + receipt + ")",
-      _template: "table",
-      _captcha: "false",
-      접수번호: receipt,
-      접수시각: kstStamp(),
-      사이트: source,
-      구분: type === "corporate" ? "법인" : "개인",
+    var payload = {
+      kind: type,
+      site: SITE_KEY[source] || "",
+      name: type === "corporate" ? value("manager") : value("name"),
+      company: type === "corporate" ? value("company") : "",
+      birth: type === "personal" ? onlyDigits(value("birth")) : "",
+      phone: onlyDigits(value("phone")),
+      consent_privacy: checked("consentPrivacy"),
+      consent_notice: checked("consentNotice"),
+      consent_version: CONSENT_VERSION,
+      page: window.location.pathname,
+      referrer: (document.referrer || "").split("?")[0].slice(0, 300),
+      utm: utmValues(),
+      hp: (form.querySelector('[name="website"]') || {}).value || "",
     };
-    if (type === "personal") {
-      var birth = onlyDigits(value("birth"));
-      mail.이름 = value("name");
-      mail.생년월일 = birth.slice(0, 4) + "-" + birth.slice(4, 6) + "-" + birth.slice(6, 8);
-      mail.휴대폰 = formatPhone(phone);
-    } else {
-      mail.회사명 = value("company");
-      mail.담당자 = value("manager");
-      mail.전화번호 = formatPhone(phone);
-    }
-    mail.동의 = "개인정보 수집·이용(필수), 오픈 및 분양일정 안내 수신(필수)";
-    var utm = utmString();
-    if (utm) mail.유입 = utm;
-    if (document.referrer) mail.이전페이지 = document.referrer.slice(0, 300);
 
-    // 자동 등록 차단: 숨김 필드가 채워졌거나 화면 진입 2초 안 제출이면 보내지 않는다.
-    var honey = (form.querySelector('[name="website"]') || {}).value || "";
-    if (honey || Date.now() - openedAt < 2000) {
-      showDone({ receiptNo: receipt }, type);
+    // 화면 진입 2초 안 제출은 자동 등록으로 본다. 완료로 속이지 않고 다시 누르게 한다.
+    if (Date.now() - openedAt < 2000) {
+      showStatus("잠시 후 등록 버튼을 다시 눌러 주세요.", true);
       return;
     }
 
@@ -209,34 +200,23 @@
     var label = submitBtn.textContent;
     submitBtn.textContent = "등록 중…";
 
-    // FormSubmit 응답이 늦어도 화면이 멈추지 않도록 25초에서 끊고 전화 안내를 띄운다.
-    var controller = window.AbortController ? new AbortController() : null;
-    var timer = controller ? window.setTimeout(function () { controller.abort(); }, 25000) : null;
-    fetch(OWNER_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(mail),
-      signal: controller ? controller.signal : undefined,
-    })
-      .then(function (res) {
-        return res.json().catch(function () {
-          return {};
-        });
-      })
+    send(payload, 1)
       .then(function (result) {
-        if (!result || String(result.success) !== "true") {
-          showStatus(FAIL_TEXT, true);
+        if (result.ok === true && result.receipt_no) {
+          track("pre_register_complete", { register_type: type, register_repeat: Boolean(result.duplicate) });
+          showDone({ receiptNo: result.receipt_no }, type);
           return;
         }
-        track("pre_register_complete", { register_type: type });
-        showDone({ receiptNo: receipt }, type);
-        sendCompleteSms(type, receipt, source, phone, type === "corporate" ? mail.담당자 : mail.이름);
+        var hint = REASON[result.reason];
+        if (hint) fieldError(hint[0], hint[1]);
+        else showStatus(FAIL_TEXT, true);
+        track("pre_register_fail", { reason: result.reason || "unknown" });
       })
       .catch(function () {
         showStatus(FAIL_TEXT, true);
+        track("pre_register_fail", { reason: "network" });
       })
       .then(function () {
-        if (timer) window.clearTimeout(timer);
         submitBtn.disabled = false;
         submitBtn.removeAttribute("aria-busy");
         submitBtn.textContent = label;
@@ -244,49 +224,37 @@
   });
 
   var FAIL_TEXT = "지금은 온라인 등록을 처리하지 못했습니다. 분양문의 1833-3872로 연락 주시면 바로 등록해 드립니다.";
+  var REASON = {
+    name: ["name", "이름을 확인해 주세요."],
+    birth: ["birth", "생년월일 8자리를 확인해 주세요. 예: 19850315"],
+    phone: ["phone", "전화번호를 확인해 주세요."],
+    company: ["company", "회사명을 확인해 주세요."],
+    consent_privacy: ["consentPrivacy", "개인정보 수집·이용에 동의해 주세요."],
+    consent_notice: ["consentNotice", "오픈 및 분양일정 안내 수신에 동의해 주세요."],
+  };
 
-  // 이메일 접수가 성공한 뒤에만 1회 호출한다. 문자 성공·실패와 관계없이 완료 화면은 그대로 둔다.
-  var smsSent = {};
-  function sendCompleteSms(type, receipt, source, phone, name) {
-    if (smsSent[receipt]) return;
-    smsSent[receipt] = true;
-    try {
-      fetch("/api/prereg-sms", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: type,
-          name: name || "",
-          phone: phone,
-          receipt: receipt,
-          site: source,
-        }),
-        keepalive: true,
+  // 연결이 끊기거나 서버가 잠시 멈추면 한 번만 다시 보낸다. 서버가 같은 번호를 한 건으로 묶으므로 중복되지 않는다.
+  function send(payload, retry) {
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = controller ? window.setTimeout(function () { controller.abort(); }, 12000) : null;
+    return fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined,
+    })
+      .then(function (res) {
+        if (res.status >= 500) throw new Error("server");
+        return res.json();
       })
-        .then(function (res) {
-          return res.json().catch(function () {
-            return {};
-          });
-        })
-        .then(function (result) {
-          if (result && result.sms === "sent") track("pre_register_sms_sent", { register_type: type });
-        })
-        .catch(function () {});
-    } catch (e) {}
-  }
-
-  function makeReceipt() {
-    var d = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(2, 10).replace(/-/g, "");
-    var bytes = new Uint8Array(3);
-    (window.crypto || window.msCrypto).getRandomValues(bytes);
-    var hex = Array.prototype.map.call(bytes, function (b) {
-      return ("0" + b.toString(16)).slice(-2);
-    }).join("").toUpperCase();
-    return "PR" + d + "-" + hex;
-  }
-
-  function kstStamp() {
-    return new Date(Date.now() + 9 * 3600 * 1000).toISOString().replace("T", " ").slice(0, 16) + " (KST)";
+      .then(function (result) {
+        if (timer) window.clearTimeout(timer);
+        return result || {};
+      }, function (error) {
+        if (timer) window.clearTimeout(timer);
+        if (retry > 0) return send(payload, retry - 1);
+        throw error;
+      });
   }
 
   function showDone(result, type) {

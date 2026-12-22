@@ -127,9 +127,9 @@
                   <summary>내용 보기</summary>
                   <table>
                     <tr><th scope="row">수집 항목</th><td>개인: 이름, 생년월일, 휴대폰번호<br />법인: 회사명, 담당자 이름, 담당자 전화번호</td></tr>
-                    <tr><th scope="row">이용 목적</th><td>사전고객 등록 확인, 오픈 일정 안내</td></tr>
+                    <tr><th scope="row">이용 목적</th><td>사전고객 등록 확인(분양계약 시 등록 여부 확인 포함), 오픈 일정 안내</td></tr>
                     <tr><th scope="row">보유 기간</th><td>오픈 및 분양 일정 안내 및 이벤트 종료 시까지. 동의 철회 시 지체 없이 파기합니다.</td></tr>
-                    <tr><th scope="row">처리 위탁</th><td>운영 담당자 이메일로 접수 내용 전달: FormSubmit(이메일 전달 서비스)</td></tr>
+                    <tr><th scope="row">처리 위탁</th><td>등록 정보 보관: Supabase(일본 소재 서버)<br />등록 완료 문자 발송: 솔라피(주)<br />담당자 접수 알림: Google(메일), 카카오(카카오톡)</td></tr>
                   </table>
                   <p>동의를 거부할 수 있으며, 거부 시 사전고객 등록이 제한됩니다. <a href="privacy.html">개인정보처리방침</a></p>
                 </details>
@@ -185,6 +185,5 @@
 <div class="ws-dock"><a class="ws-btn" href="#register" data-track="click_pre_register_banner">사전고객등록</a></div>
 
 <script src="pre-register.js" defer></script>
-<script src="kakao-notify.js" defer></script>
 </body>
 </html>
