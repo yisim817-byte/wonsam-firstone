@@ -121,7 +121,7 @@ body.wp{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.75 var
 .wp-foot .wp-note a{color:#fff}
 .wp-reg .wp-links{flex-basis:100%;margin-top:40px}.wp-reg .wp-links>li:first-child{border-top-color:var(--line)}
 .wp-reg .wp-links>li{border-color:#C6CAC8}
-.wp-embed iframe{display:block;width:100%;border:0}
+:is(.wp-embed,.ws-embed) iframe{display:block;width:100%;height:860px;border:0}
 .wp-lines{border-top:1px solid var(--line)}.wp-lines>li{padding:16px 0;border-bottom:1px solid var(--line)}
 @media (max-width:900px){body.wp{padding-bottom:0}.wp-foot{padding-bottom:128px}.wp-group+.wp-group{margin-top:64px}.wp-head--k ul{display:none}.wp-links a{padding:20px 0;font-size:18px}.wp-act{gap:8px 32px}}
 @media (min-width:901px){.wp-pair--r{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
