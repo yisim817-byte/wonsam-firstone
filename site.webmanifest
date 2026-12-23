@@ -1,7 +1,7 @@
 {
-  "name": "원삼 센트레빌 퍼스트원",
-  "short_name": "원삼 센트레빌",
-  "description": "용인 원삼 센트레빌 퍼스트원 사업·입지·호실타입·상담 안내",
+  "name": "원삼 퍼스트원",
+  "short_name": "원삼 퍼스트원",
+  "description": "용인 원삼 퍼스트원 사업·입지·호실타입·상담 안내",
   "lang": "ko-KR",
   "start_url": "/",
   "scope": "/",

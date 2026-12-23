@@ -26,8 +26,8 @@
     var w = document.createElement("div");
     w.className = "ws-pop-dim"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-labelledby", "ws-pop-t");
     w.innerHTML = '<div class="ws-pop" tabindex="-1"><div class="ws-pop__img"><span>투시도 · 이해를 돕기 위한 예시이며 실제와 다를 수 있습니다</span></div>' +
-      '<div class="ws-pop__body"><p class="ws-pop__name">원삼 센트레빌 퍼스트원(가칭)</p><h2 id="ws-pop-t">사전고객등록 안내</h2>' +
-      '<div class="ws-pop__gift"><strong>30만원</strong><span>사전고객등록 후 계약 시 상품권 증정</span></div>' +
+      '<div class="ws-pop__body"><p class="ws-pop__name">원삼 퍼스트원 오피스텔(분양예정)</p><h2 id="ws-pop-t">사전고객등록 안내</h2>' +
+      '<div class="ws-pop__gift"><strong>계약 시 상품권 증정</strong><span>사전고객등록 후 계약하신 고객께 드립니다</span></div>' +
       '<p class="ws-pop__lead">조만간 오픈 예정</p><p class="ws-pop__text">오픈 일정이 정해지는 대로 먼저 안내드립니다<br>개인 · 법인 모두 등록 가능</p><p class="ws-pop__text">상품권은 등록만으로는 지급되지 않으며 사전고객등록 후 계약하신 고객께 드립니다.<br>사전고객등록은 청약 · 계약 신청이 아닙니다.<br>문의 1833-3872</p>' +
       '<a class="ws-pop__go" href="/pre-register.html" data-pop-cta>사전고객 등록하기</a><button class="ws-pop__today" type="button" data-pop-today>오늘 하루 보지 않기</button></div>' +
       '<button class="ws-pop__x" type="button" data-pop-close aria-label="닫기">&times;</button></div>';

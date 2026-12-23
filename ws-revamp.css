@@ -1,0 +1,38 @@
+/* WS-1224-REVAMP: 숫자 하나를 크게 세워 말하게 한다. 세 저장소에 같은 내용으로 둔다. */
+.wr-eyebrow{display:block;margin-bottom:16px;font-size:15px;line-height:1.5;font-weight:600;letter-spacing:0}
+:is(.wp-hero,.wp-split) .wr-eyebrow{color:rgba(255,255,255,.86)}
+.wp-hero h1:has(.wr-eyebrow){font-size:clamp(38px,6vw,96px);line-height:1.12}
+.wr-num{font-size:clamp(72px,11vw,148px);line-height:.9;font-weight:700;letter-spacing:-.05em;color:var(--ink)}
+.wr-range{margin-top:40px!important;font-size:clamp(48px,8vw,104px);line-height:1;font-weight:700;letter-spacing:-.05em;white-space:nowrap}
+.wr-range+.wp-note{margin-top:24px;max-width:44em}
+.wr-claims{list-style:none}
+.wr-claims>li{padding:32px 0;border-top:1px solid var(--line)}
+.wr-claims strong{display:block;font-size:24px;line-height:34px;font-weight:600;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.wr-claims .wp-note{margin-top:12px}
+.wr-claims--row{margin-top:64px!important}
+.wr-claims--row>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,120px)}
+.wr-claims--row .wp-note{margin-top:4px}
+.wp .wr-lead{font-size:24px;line-height:34px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.wr-vs{display:grid;grid-template-columns:1fr 1fr;margin:48px 0 40px!important;font-size:clamp(32px,5vw,64px);line-height:1.2;font-weight:700;letter-spacing:-.05em}
+.wr-vs>*{padding:16px 0}.wr-vs>:first-child{color:var(--mute)}.wr-vs>:last-child{padding-left:clamp(24px,5vw,72px);border-left:1px solid var(--line);color:var(--ink)}
+.wr-ask{list-style:none}
+.wr-ask>li{display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:baseline;padding:24px 0;border-top:1px solid var(--line);font-size:20px;line-height:1.5}
+.wr-ask>li:first-child{border-top-color:var(--ink)}
+.wr-ask b{font-size:15px;font-weight:600;color:var(--mute)}
+.wr-ask+p{margin-top:24px;color:var(--text)}
+.wr-ask~.wp-btn{margin-top:32px}
+.wr-gap{margin-top:64px!important}
+/* 팝업 이벤트 칸: 금액 대신 문장이 들어가 글자 크기만 맞춘다 */
+.ws-pop .ws-pop__gift strong{font-size:32px;line-height:1.25}
+@media (max-width:760px){
+ .wr-claims--row{margin-top:40px!important}
+ .wr-claims--row>li,.wr-vs{grid-template-columns:1fr;gap:12px}
+ .wr-claims strong,.wp .wr-lead{font-size:21px;line-height:30px}
+ .wr-vs{gap:0}.wr-vs>:last-child{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+ .wr-ask>li{font-size:18px}
+ .ws-pop .ws-pop__gift strong{font-size:27px}
+}
+.wr-nb{white-space:nowrap}
+/* 세로로 긴 사진 위에 글이 놓여, 창문 불빛에 글자가 묻히지 않게 덮개를 진하게 한다 */
+.wp-split__l:has(.wr-eyebrow)::before{background:linear-gradient(0deg,rgba(6,12,10,.9) 0,rgba(6,12,10,.72) 45%,rgba(6,12,10,.42) 72%,rgba(14,26,56,.35) 100%)}
+@media (max-width:760px){.wp-split__l:has(.wr-eyebrow)::before{background:rgba(8,14,20,.66)}}
