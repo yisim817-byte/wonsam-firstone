@@ -1,0 +1,127 @@
+/* WS-1223-RENEWAL 기준 스타일 v1 (세 저장소에 같은 내용으로 둔다)
+   방향: 해 질 녘 건물 사진 한 장이 말하고, 글자는 물러난다. 흑백·회색 + 브라스 1색(표시용).
+   글꼴 한 종(Pretendard). 간격은 8의 배수. 모서리 0. 그림자 없음. */
+:root{--ink:#15181A;--text:#3A4044;--mute:#61676B;--line:#D8DAD8;--stone:#F1F2F0;--white:#fff;--brass:#8A6631;--brass-l:#D9B884;
+ --f:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ --pad:clamp(24px,5.6vw,96px);--gap:clamp(96px,12vw,184px)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body.wp{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.75 var(--f);letter-spacing:-.012em;word-break:keep-all;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.wp img{display:block;max-width:100%}.wp a{color:inherit}.wp p,.wp h1,.wp h2,.wp h3,.wp dl,.wp dd,.wp ul,.wp figure{margin:0}.wp ul{padding:0;list-style:none}
+.wp h1,.wp h2{font-weight:600;letter-spacing:-.045em;text-wrap:balance}
+.wp h2{font-size:clamp(32px,4.1vw,60px);line-height:1.22}
+.wp h3{font-size:22px;line-height:1.45;font-weight:600;letter-spacing:-.03em}
+.wp-in{padding-inline:var(--pad)}.wp-sec{padding-block:var(--gap)}
+.wp-note{font-size:13px;line-height:1.65;color:var(--mute);letter-spacing:0}
+.wp-src{font-size:13px;color:var(--mute);text-underline-offset:3px;white-space:nowrap}
+
+/* 버튼: 채운 것 하나, 나머지는 글자 */
+.wp .wp-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;background:var(--ink);color:#fff;font:600 16px/1 var(--f);letter-spacing:-.02em;text-decoration:none;border:0;border-radius:0;cursor:pointer;transition:background-color .25s}
+.wp .wp-btn:hover{background:#34393C}.wp .wp-btn--w{background:#fff;color:var(--ink)}.wp .wp-btn--w:hover{background:#E4E6E4}
+.wp .wp-tel{display:inline-flex;align-items:center;min-height:56px;font-weight:500;text-decoration:none;border-bottom:1px solid transparent}
+.wp .wp-tel:hover{text-decoration:underline;text-underline-offset:6px}
+.wp a:focus-visible,.wp button:focus-visible,.wp input:focus-visible,.wp select:focus-visible,.wp summary:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+
+/* 머리글 */
+.wp-head{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:48px;min-height:88px;color:#fff}
+.wp-head--k{position:relative;color:var(--ink)}
+.wp-head__n{font-weight:700;font-size:18px;letter-spacing:-.035em;text-decoration:none}
+.wp-head__n small{font-weight:400;font-size:13px;letter-spacing:0;margin-left:6px;opacity:.8}
+.wp-head ul{display:flex;gap:36px;margin-left:auto;font-size:15px;font-weight:500}.wp-head ul a{display:block;padding:12px 0;text-decoration:none}.wp-head ul a:hover{text-decoration:underline;text-underline-offset:8px}
+.wp-head__t{font-weight:600;text-decoration:none}
+
+/* 첫 화면 · 대표 사이트 */
+.wp-hero{position:relative;min-height:min(100svh,1000px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:#24407A;overflow:hidden;isolation:isolate}
+.wp-hero>picture{position:absolute;inset:0;z-index:-2}.wp-hero>picture img{width:100%;height:100%;object-fit:cover;object-position:62% 100%}
+.wp-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,26,56,.62) 0,rgba(14,26,56,.34) 34%,rgba(14,26,56,0) 58%),linear-gradient(0deg,rgba(6,12,10,.78) 0,rgba(6,12,10,0) 24%)}
+.wp-hero__t{padding-top:clamp(120px,14vh,152px)}
+.wp-hero h1{font-size:clamp(46px,6.6vw,104px);line-height:1.06;letter-spacing:-.058em}
+.wp-hero__t p{margin-top:24px;font-size:clamp(17px,1.5vw,22px);line-height:1.6;font-weight:500}
+.wp-hero__b{display:flex;align-items:center;gap:32px;padding-block:32px}
+.wp-hero__b b{font-weight:600;font-size:18px}.wp-hero__b .wp-note{margin-left:auto;color:rgba(255,255,255,.86);text-align:right}
+
+/* 큰 문장 */
+.wp-say{max-width:20em;font-size:clamp(28px,3.9vw,58px);line-height:1.36;font-weight:500;letter-spacing:-.045em}
+.wp-say+p{margin-top:40px;max-width:36em;color:var(--text)}
+
+/* 층 구성 단면: 이 건물만의 그림. 한 줄이 한 층 */
+.wp-floor{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:clamp(40px,8vw,136px);align-items:stretch}
+.wp-stack{display:grid;grid-template-rows:12fr 3fr auto 7fr;min-height:680px}
+.wp-stack div{position:relative;background:repeating-linear-gradient(0deg,var(--c1) 0 calc(100%/var(--n) - 2px),#fff calc(100%/var(--n) - 2px) calc(100%/var(--n)))}
+.wp-stack .o{--n:12;--c1:#2B3135;margin-inline:9% 9%}.wp-stack .o::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/18 - 1px),rgba(255,255,255,.28) calc(100%/18 - 1px) calc(100%/18))}.wp-stack .s{--n:3;--c1:var(--brass)}.wp-stack .g{height:2px;background:var(--ink);margin-inline:-4% -4%}.wp-stack .p{--n:7;--c1:#C6CAC8}
+.wp-stack .p::before{content:"";position:absolute;inset:0 50% auto 0;height:calc(100%/7 - 2px);background:var(--brass)}
+.wp-flist{display:grid;grid-template-rows:12fr 3fr auto 7fr}
+.wp-flist>div{border-top:1px solid var(--ink);padding-top:16px;min-height:0}.wp-flist .g{border:0;height:2px;padding:0}
+.wp-flist dt{font-size:15px;font-weight:600;color:var(--mute)}.wp-flist dd{font-size:clamp(22px,2.1vw,32px);line-height:1.35;font-weight:600;letter-spacing:-.04em}
+.wp-flist dd span{display:block;margin-top:8px;font-size:16px;line-height:1.7;font-weight:400;letter-spacing:-.012em;color:var(--text)}
+
+/* 사진 두 장: 높이를 다르게 */
+.wp-pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2.4vw,40px);align-items:end}.wp-pair img{width:100%;height:auto}.wp-pair figcaption{padding-top:12px}
+.wp-map{background:var(--stone);margin-top:var(--gap)}
+/* 넓은 사진 */
+.wp-wide img{width:100%;height:auto}.wp-wide figcaption{padding:16px var(--pad) 0}
+
+/* 두 칸: 왼쪽 제목 고정, 오른쪽 내용 */
+.wp-two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,120px);align-items:start}
+.wp-two>header{position:sticky;top:64px}.wp-two>header p{margin-top:24px;color:var(--text);max-width:24em}
+.wp-rows>li,.wp-rows>div{display:grid;grid-template-columns:148px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.wp-rows>:first-child{border-top-color:var(--ink)}
+.wp-rows time,.wp-rows dt{font-weight:600;font-size:17px;letter-spacing:-.02em}.wp-rows p,.wp-rows dd{color:var(--text)}.wp-rows strong{display:block;color:var(--ink);font-size:20px;line-height:1.5;font-weight:600;letter-spacing:-.03em}
+
+/* 묻고 답하기 */
+.wp-faq details{border-top:1px solid var(--line)}.wp-faq details:first-of-type{border-top-color:var(--ink)}
+.wp-faq summary{display:flex;justify-content:space-between;gap:24px;align-items:center;min-height:80px;cursor:pointer;list-style:none}.wp-faq summary::-webkit-details-marker{display:none}
+.wp-faq summary::after{content:"";width:13px;height:13px;flex:none;background:linear-gradient(var(--ink),var(--ink)) center/100% 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 100% no-repeat}.wp-faq [open] summary::after{background:linear-gradient(var(--ink),var(--ink)) center/100% 1.5px no-repeat}
+.wp-faq details p{padding:0 40px 32px 0;color:var(--text);max-width:42em}
+
+/* 등록 */
+.wp-reg{background:var(--stone)}.wp-reg .wp-in{display:flex;justify-content:space-between;align-items:end;gap:48px;flex-wrap:wrap}
+.wp-reg p{margin-top:20px;color:var(--text)}.wp-act{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.wp-foot{padding-block:64px 96px;background:var(--ink);color:rgba(255,255,255,.8)}.wp-foot .wp-note{color:inherit;max-width:64em}.wp-foot .wp-note+.wp-note{margin-top:12px}.wp-foot nav{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:32px;font-size:15px;color:#fff}.wp-foot nav a{padding:8px 0;text-decoration:none}
+
+/* 지역 사이트(용인원삼.kr) 첫 화면: 흰 종이 + 직접 찍은 현장 사진 */
+.wp-area{padding-block:clamp(48px,8vh,96px) 0}.wp-area h1{font-size:clamp(44px,7.4vw,116px);line-height:1.08;letter-spacing:-.06em}
+.wp-area__r{display:flex;justify-content:space-between;align-items:end;gap:48px;margin-top:32px;margin-bottom:56px}.wp-area__r p{max-width:30em;font-size:19px;color:var(--text)}
+.wp-area figure img{width:100%;height:min(66vh,720px);object-fit:cover;object-position:30% 70%}
+
+/* 상담 사이트(skwonsam) 첫 화면: 사진 반, 신청서 반 */
+.wp-split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);min-height:min(100svh,960px)}
+.wp-split__l{position:relative;display:flex;flex-direction:column;justify-content:end;padding:120px var(--pad) 48px;color:#fff;background:#15181A;isolation:isolate}
+.wp-split__l img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;z-index:-2}
+.wp-split__l::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(6,12,10,.86) 0,rgba(6,12,10,.62) 34%,rgba(6,12,10,0) 62%),linear-gradient(180deg,rgba(14,26,56,.5),rgba(14,26,56,0) 24%)}
+.wp-split h1{font-size:clamp(40px,5vw,78px);line-height:1.12}.wp-split__l>p{margin-top:20px;font-size:18px}.wp-split__l .wp-note{color:rgba(255,255,255,.86);font-size:13px}
+.wp-form{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:64px clamp(24px,4.4vw,80px)}
+.wp-form h2{font-size:30px;letter-spacing:-.04em}.wp-form label{display:block;font-size:15px;font-weight:600}
+.wp-form input:not([type=checkbox]),.wp-form select{display:block;width:100%;height:56px;padding:0;border:0;border-bottom:1px solid #8B9195;border-radius:0;background:none;font:400 18px var(--f);color:var(--ink)}
+.wp-form input::placeholder{color:#6B7175}.wp-form .c{display:flex;gap:12px;align-items:center;font-weight:400;min-height:44px}.wp-form .c input{width:22px;height:22px;accent-color:var(--ink);flex:none}
+
+.wp-dock{display:none}
+@media (max-width:900px){
+ body.wp{font-size:16px;padding-bottom:64px}.wp-head{min-height:72px;gap:16px}.wp-head ul{display:none}.wp-head__t{margin-left:auto}.wp-head__n{font-size:17px}
+ .wp-hero{min-height:calc(100svh - 64px)}.wp-hero>picture img{object-position:58% 100%}.wp-hero__t{padding-top:96px}.wp-hero__b{flex-direction:column;align-items:flex-start;gap:12px;padding-block:24px}.wp-hero__b .wp-btn,.wp-hero__b .wp-tel{display:none}.wp-hero__b .wp-note{margin:0;text-align:left}
+ .wp-floor{grid-template-columns:36% 1fr;gap:24px}.wp-stack .o::after{background:repeating-linear-gradient(90deg,transparent 0 calc(100%/6 - 1px),rgba(255,255,255,.28) calc(100%/6 - 1px) calc(100%/6))}.wp-stack,.wp-flist{min-height:760px}.wp-stack .g{margin-inline:-4% 0}.wp-flist dd{font-size:21px}
+ .wp-wide img{height:300px;object-fit:cover;object-position:38% 50%}
+ .wp-pair{grid-template-columns:1fr;gap:32px}.wp-map figure{margin-inline:-12px}.wp-map .a{font-size:37px}.wp-map .b{font-size:36px}.wp-map .c{display:none}
+ .wp-two{grid-template-columns:1fr}.wp-two>header{position:static}.wp-rows>li,.wp-rows>div{grid-template-columns:1fr;gap:6px;padding:24px 0}
+ .wp-area{padding-top:24px}.wp-area__r{display:block;margin:24px 0 32px}.wp-area__r p{font-size:17px}.wp-area__r .wp-btn{display:none}.wp-area figure img{height:56vh;object-position:20% 60%}
+ .wp-split{grid-template-columns:1fr;min-height:0}.wp-split__l{min-height:62svh;padding-block:112px 32px}.wp-form{padding-block:56px}
+ .wp-dock{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:1fr 1fr}.wp-dock a{display:flex;align-items:center;justify-content:center;height:64px;font-weight:600;text-decoration:none;background:#fff;border-top:1px solid var(--line)}.wp-dock a:last-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ===== 실제 사이트에 옮기면서 더한 것 ===== */
+.wp-head__n,.wp-head__t{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.wp-rows time small{display:block;margin-top:4px;font-size:14px;font-weight:400;letter-spacing:0;color:var(--mute)}
+.wp-group+.wp-group{margin-top:88px}.wp-group>h3{margin-bottom:24px}.wp-group>.wp-note{margin-top:20px}
+.wp-links>li{border-top:1px solid var(--line)}.wp-links>li:first-child{border-top-color:var(--ink)}
+.wp-links a{display:block;padding:24px 0;font-size:20px;line-height:1.5;font-weight:600;letter-spacing:-.03em;text-decoration:none}
+.wp-links a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.wp-links span{display:block;margin-top:4px;font-size:16px;font-weight:400;letter-spacing:-.012em;color:var(--text)}
+.wp-body a{text-underline-offset:4px}
+.wp-foot .wp-note a{color:#fff}
+.wp-reg .wp-links{flex-basis:100%;margin-top:40px}.wp-reg .wp-links>li:first-child{border-top-color:var(--line)}
+.wp-reg .wp-links>li{border-color:#C6CAC8}
+.wp-embed iframe{display:block;width:100%;border:0}
+.wp-lines{border-top:1px solid var(--line)}.wp-lines>li{padding:16px 0;border-bottom:1px solid var(--line)}
+@media (max-width:900px){body.wp{padding-bottom:0}.wp-foot{padding-bottom:128px}.wp-group+.wp-group{margin-top:64px}.wp-head--k ul{display:none}.wp-links a{padding:20px 0;font-size:18px}.wp-act{gap:8px 32px}}
+@media (min-width:901px){.wp-pair--r{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
