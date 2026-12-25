@@ -1,0 +1,110 @@
+/* WS-1225-LUX3 — 해 질 녘 산업단지의 불빛: 네이비 화면, 금색 선 하나, 명조 제목. 세 저장소에 같은 내용으로 둔다.
+   앞선 ws-premium · revamp · renew · pages 위에 마지막으로 얹는다. */
+:root{--lx-navy:#0B1622;--lx-deep:#060D15;--lx-gold:#C9A45C;--lx-gold-l:#E6CD95;--lx-ivory:#F7F3EA;--lx-ink:#3B4757;--lx-line:#E3DBCB;
+ --lx-serif:"Noto Serif KR","Apple SD Gothic Neo",serif;
+ --ink:var(--lx-navy);--text:var(--lx-ink);--mute:#5B6573;--line:var(--lx-line);--stone:var(--lx-ivory);--brass:#8A6631;
+ --ws-ink:var(--lx-navy);--ws-ink2:var(--lx-ink);--ws-mute:#5B6573;--ws-line:var(--lx-line);--ws-sand:var(--lx-ivory);--gap:clamp(120px,12vw,200px)}
+
+/* 버튼: 금색으로 칠한 것 하나, 나머지는 테두리 */
+.wp .wp-btn,.wp .wp-btn--w{background:var(--lx-gold);color:var(--lx-navy)}
+.wp .wp-btn:hover,.wp .wp-btn--w:hover{background:var(--lx-gold-l)}
+.wp .wp-act .wp-tel{padding:0 24px;border:1px solid currentColor}
+.wp .wp-act .wp-tel:hover{text-decoration:none;border-color:var(--lx-gold)}
+.wp-act{gap:16px}
+.wp :is(.wp-head,.lx-hero,.lx-map,.lx-band,.wp-foot) a:focus-visible{outline-color:var(--lx-gold-l)}
+
+/* 머리글 · 바닥글 · 마지막 행동 (모든 쪽) */
+.wp-head--k{background:var(--lx-navy);color:#fff;border-bottom:1px solid var(--lx-gold)}
+.wp-foot{background:var(--lx-deep)}
+.wp-reg{border-top:1px solid var(--lx-gold)}
+.wp-reg h2,.lx h2{font-family:var(--lx-serif);font-weight:600;letter-spacing:-.035em;line-height:1.36}
+.wp-reg h2,.lx h2{font-size:clamp(32px,3.6vw,52px)}
+.wp-dock a:last-child{background:var(--lx-gold);color:var(--lx-navy);border-color:var(--lx-gold)}
+
+/* 첫 화면 */
+.lx-hero{position:relative;display:flex;flex-direction:column;min-height:max(100svh,680px);overflow:hidden;isolation:isolate;background:var(--lx-navy);color:#fff}
+.lx-hero__p{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.lx-hero__p img{width:100%;height:100%;object-fit:cover;object-position:62% 100%;transform-origin:62% 70%;animation:lx-zoom 12s ease-out both}
+@keyframes lx-zoom{to{transform:scale(1.06)}}
+.lx-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.66),rgba(0,0,0,.5) 30%,rgba(0,0,0,0) 58%),linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 40%),linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0) 30%)}
+.lx-hero__t{padding-top:clamp(120px,15vh,168px)}
+.lx-hero h1{font:600 clamp(44px,5.2vw,84px)/1.24 var(--lx-serif);letter-spacing:-.045em}
+.lx-eyebrow{display:block;margin-bottom:16px;font:600 16px/1.5 var(--f);letter-spacing:0;color:var(--lx-gold-l)}
+/* 이 사이트의 한 장면: 금색 선 끝의 「길 하나」 */
+.lx-road{display:flex;align-items:center;gap:16px;width:min(560px,100%);margin:32px 0 24px!important;font-size:15px;font-weight:600;color:var(--lx-gold-l)}
+.lx-road::before{content:"";flex:1;height:1px;background:var(--lx-gold);transform-origin:0 50%;animation:lx-line 1.6s .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes lx-line{from{transform:scaleX(0)}}
+.lx-hero__t>p:not(.lx-road){max-width:36em;font-size:18px;line-height:1.7;font-weight:500}
+.lx-hero__n{margin-top:auto!important;padding-block:24px 16px;text-align:right}
+.lx-hero .wp-note{color:rgba(255,255,255,.88)}
+.lx-quick{display:grid;grid-template-columns:repeat(4,1fr);background:var(--lx-navy);border-top:1px solid var(--lx-gold)}
+.lx-quick a{display:flex;align-items:center;justify-content:center;min-height:80px;padding:0 16px;font-size:17px;font-weight:600;text-align:center;text-decoration:none;transition:background-color .25s}
+.lx-quick a+a{border-left:1px solid rgba(201,164,92,.32)}
+.lx-quick a:hover{background:#16273A}
+.lx-quick a.on{background:var(--lx-gold);color:var(--lx-navy)}.lx-quick a.on:hover{background:var(--lx-gold-l)}
+.lx-quick a:focus-visible{outline-offset:-6px}.lx-quick a.on:focus-visible{outline-color:var(--lx-navy)}
+
+/* 상담 사이트 첫 화면: 타워 사진 전체 + 오른쪽 신청 카드 */
+.lx-hero--form .lx-hero__p img{object-position:50% 84%;transform-origin:30% 70%}
+.lx-hero--form::before{background:linear-gradient(90deg,rgba(0,0,0,.74),rgba(0,0,0,.5) 48%,rgba(0,0,0,.1) 78%),linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 30%)}
+.lx-hero__g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,104px);align-items:center;flex:1;padding-block:112px 48px}
+.lx-hero--form .lx-hero__t{padding:0}.lx-hero--form h1{font-size:clamp(40px,4.4vw,68px)}
+.lx-hero--form .wp-note{margin-top:24px;font-size:13px!important;font-weight:400!important}
+.lx-hero--form .wp-form{gap:20px;padding:40px clamp(24px,3vw,48px);background:#fff;color:var(--lx-navy);border-top:4px solid var(--lx-gold)}
+.lx-hero--form .wp-form h2{font-size:28px}
+.wp .lx-hero--form form.ws-form>div:has(>label){margin-bottom:16px}
+.wp .lx-hero--form form.ws-form :is(input[type=text],input[type=tel],select){height:48px;font-size:17px}
+.wp .lx-hero--form form.ws-form textarea{min-height:72px}
+.wp .lx-hero--form form.ws-form button[type=submit]{background:var(--lx-gold);color:var(--lx-navy)}
+.wp .lx-hero--form form.ws-form button[type=submit]:hover{background:var(--lx-gold-l)}
+.lx-hero--form .wp-form .wp-tel{min-height:44px}
+
+/* 입지: 어두운 지도 → 번호 붙은 가로 띠 */
+.lx-map{background:var(--lx-navy);color:#fff;padding-block:clamp(120px,10vw,168px)}
+.lx-map .wp-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(40px,6vw,104px);align-items:end}
+.lx-map h2{font-size:clamp(40px,4.6vw,72px)}
+.lx-map h2+p{margin-top:32px;max-width:24em;color:rgba(255,255,255,.88)}
+.lx-map .wp-note{margin-top:16px;color:#B9C2CE}
+.lx-map img{width:100%;height:auto}
+.lx-five{list-style:none;margin:0;padding:clamp(120px,10vw,168px) var(--pad)}
+.lx-five>li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr) minmax(0,5fr);gap:16px clamp(24px,4vw,64px);padding:48px 0 56px;border-top:1px solid var(--lx-gold)}
+.lx-five>li:last-child{border-bottom:1px solid var(--lx-gold)}
+.lx-five b{font-size:18px;line-height:1.6;font-weight:600;color:var(--brass)}
+.lx-five b i{display:block;font-style:normal;font-size:40px;line-height:1.2;font-weight:500;letter-spacing:-.03em}
+.wp .lx-five h3{font:600 clamp(26px,2.5vw,38px)/1.42 var(--lx-serif);letter-spacing:-.035em;text-wrap:balance}
+.lx-five p{color:var(--lx-ink)}.lx-five .wp-note{margin-top:16px;color:var(--mute)}
+.lx-num{font-variant-numeric:tabular-nums}
+
+/* 단지: 옆으로 넘기는 투시도 */
+.lx-gallery{display:flex;gap:24px;margin-top:64px;padding:0 var(--pad) 24px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);scrollbar-color:var(--lx-gold) var(--lx-line)}
+.lx-gallery figure{flex:none;scroll-snap-align:start}
+.lx-gallery img{width:auto;max-width:none;height:min(60vh,560px)}
+.lx-gallery figcaption{padding-top:12px;width:0;min-width:100%}
+.lx-gallery:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+.wp-stack .o{--c1:#1A2B3F}.wp-stack .s,.wp-stack .p::before{--c1:var(--lx-gold)}.wp-stack .p::before{background:var(--lx-gold)}.wp-stack .p{--c1:#D8CFBD}
+
+/* 사전등록 띠 */
+.lx-band{background:var(--lx-navy);color:#fff;border-block:1px solid var(--lx-gold);padding-block:clamp(64px,6vw,96px)}
+.lx-band .wp-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px 64px}
+.lx-band p{margin-top:16px;font-size:18px;color:rgba(255,255,255,.9)}
+
+@media (max-width:900px){
+ :root{--gap:120px}
+ .lx-hero{min-height:calc(100svh - 64px)}
+ .lx-hero__p img{object-position:58% 100%}
+ .lx-hero__t{padding-top:104px}.lx-hero h1{font-size:clamp(34px,9.6vw,60px)}
+ .lx-hero::before{background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.62) 46%,rgba(0,0,0,0) 66%),linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,.8) 27%,rgba(0,0,0,0) 40%)}
+ .lx-road{margin:24px 0 16px!important}.lx-hero__t>p:not(.lx-road){font-size:16px}
+ .lx-hero__n{text-align:left}
+ .lx-quick{grid-template-columns:1fr 1fr}.lx-quick a{min-height:56px;font-size:16px}
+ .lx-quick a:nth-child(3){border-left:0}.lx-quick a:nth-child(n+3){border-top:1px solid rgba(201,164,92,.32)}
+ .lx-quick a.on{background:none;color:var(--lx-gold-l)}.lx-quick a.on:hover{background:#16273A}
+ .lx-hero--form::before{background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.6) 760px,rgba(0,0,0,.2))}
+ .lx-hero__g{grid-template-columns:1fr;gap:48px;padding-block:104px 32px}
+ .lx-hero--form .lx-hero__p{bottom:auto;height:820px}
+ .lx-map .wp-in{grid-template-columns:1fr;gap:40px}.lx-map figure{margin-inline:-12px}
+ .lx-five>li{grid-template-columns:1fr;padding:32px 0 40px}.lx-five b{display:flex;align-items:baseline;gap:12px}.lx-five b i{font-size:28px}
+ .lx-gallery{gap:16px;margin-top:40px}.lx-gallery figure{width:84vw}.lx-gallery img{width:100%;height:300px;object-fit:cover}
+ .lx-band .wp-btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.lx-hero__p img,.lx-road::before{animation:none}}
