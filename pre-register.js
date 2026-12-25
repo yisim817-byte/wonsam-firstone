@@ -1,10 +1,10 @@
-/* 사전고객등록 폼: 개인/법인 전환, 입력 검증, 등록 대장 저장 (WS-1222-PREREG)
+/* 사전고객등록 폼: 일반/법인 전환, 입력 검증, 등록 대장 저장 (WS-1222-PREREG)
  * 대장(DB)에 저장되면 완료 화면을 보여준다. 카톡·메일·고객 문자는 서버가 뒤에서 보낸다. */
 (function () {
   "use strict";
 
   var ENDPOINT = "https://jzmktahlrwtrtejjflrw.supabase.co/functions/v1/wonsam-prereg-submit";
-  var CONSENT_VERSION = "WS-1222-PREREG";
+  var CONSENT_VERSION = "WS-1225-CORP";
   var SITE_KEY = { "wonsam-firstone.co.kr": "firstone", "용인원삼.kr": "regional", "skwonsam.site": "skwonsam" };
 
   var form = document.getElementById("prereg-form");
@@ -102,9 +102,10 @@
       if (birth.length !== 8) return ["birth", "생년월일 8자리를 입력해 주세요. 예: 19850315"];
       if (!/^01[016789]\d{7,8}$/.test(phone)) return ["phone", "휴대폰번호를 확인해 주세요. 예: 010-1234-5678"];
     } else {
-      if (value("company").length < 2) return ["company", "회사명을 입력해 주세요."];
+      if (value("company").length < 2) return ["company", "법인명을 입력해 주세요."];
       if (value("manager").length < 2) return ["manager", "담당자 이름을 입력해 주세요."];
-      if (!/^0\d{8,10}$/.test(phone)) return ["phone", "담당자 전화번호를 확인해 주세요."];
+      if (!/^0\d{8,10}$/.test(phone)) return ["phone", "연락처를 확인해 주세요."];
+      if (!(Number(onlyDigits(value("count"))) > 0)) return ["count", "필요 개수를 숫자로 입력해 주세요. 예: 10"];
     }
     if (!checked("consentPrivacy")) return ["consentPrivacy", "개인정보 수집·이용에 동의해 주세요."];
     if (!checked("consentNotice")) return ["consentNotice", "오픈 및 분양일정 안내 수신에 동의해 주세요."];
@@ -146,6 +147,13 @@
     });
   }
 
+  var countInput = form.querySelector('input[name="count"]');
+  if (countInput) {
+    countInput.addEventListener("input", function () {
+      countInput.value = onlyDigits(countInput.value).slice(0, 4);
+    });
+  }
+
   var agreeAll = document.getElementById("prereg-agree-all");
   if (agreeAll) {
     agreeAll.addEventListener("change", function () {
@@ -180,6 +188,7 @@
       company: type === "corporate" ? value("company") : "",
       birth: type === "personal" ? onlyDigits(value("birth")) : "",
       phone: onlyDigits(value("phone")),
+      interest: type === "corporate" ? "필요 " + Number(onlyDigits(value("count"))) + "개" : "",
       consent_privacy: checked("consentPrivacy"),
       consent_notice: checked("consentNotice"),
       consent_version: CONSENT_VERSION,
@@ -228,7 +237,7 @@
     name: ["name", "이름을 확인해 주세요."],
     birth: ["birth", "생년월일 8자리를 확인해 주세요. 예: 19850315"],
     phone: ["phone", "전화번호를 확인해 주세요."],
-    company: ["company", "회사명을 확인해 주세요."],
+    company: ["company", "법인명을 확인해 주세요."],
     consent_privacy: ["consentPrivacy", "개인정보 수집·이용에 동의해 주세요."],
     consent_notice: ["consentNotice", "오픈 및 분양일정 안내 수신에 동의해 주세요."],
   };

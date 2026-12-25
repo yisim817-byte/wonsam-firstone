@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>사전고객등록 | 원삼 퍼스트원(가칭)</title>
-  <meta name="description" content="원삼 퍼스트원(가칭) 사전고객등록 안내. 오픈 일정이 정해지는 대로 등록 고객에게 먼저 안내드립니다. 개인·법인 모두 등록할 수 있습니다." />
+  <meta name="description" content="원삼 퍼스트원(가칭) 사전고객등록 안내. 오픈 일정이 정해지는 대로 등록 고객에게 먼저 안내드립니다. 일반·법인 모두 등록할 수 있습니다." />
   <link rel="canonical" href="https://www.wonsam-firstone.co.kr/pre-register.html" />
   <meta name="robots" content="noindex, follow" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="사전고객등록 | 원삼 퍼스트원(가칭)" />
-  <meta property="og:description" content="오픈 일정 안내. 개인·법인 등록 가능." />
+  <meta property="og:description" content="오픈 일정 안내. 일반·법인 등록 가능." />
   <meta property="og:url" content="https://www.wonsam-firstone.co.kr/pre-register.html" />
   <meta property="og:image" content="https://www.wonsam-firstone.co.kr/assets/images/official/share-1200x630.jpg" />
   <meta property="og:locale" content="ko_KR" />
@@ -38,7 +38,7 @@
   <span class="ws-chip">조만간 오픈 예정</span>
   <h1>사전고객등록하고<br />오픈 일정을 안내받으세요</h1>
   <p>오픈 예정 단계에서 사전고객으로 등록하시면, 오픈 일정이 정해지면
-          등록하신 연락처로 순차 안내드립니다. 개인·법인 모두 등록할 수 있습니다.</p>
+          등록하신 연락처로 순차 안내드립니다. 일반·법인 모두 등록할 수 있습니다.</p>
 </div></section>
 
 <section class="ws-sec" id="register"><div class="ws-wrap ws-two">
@@ -48,11 +48,11 @@
     <p>오픈 예정 단계라 타입·호실은 받지 않고 연락처만 등록합니다.</p>
     <p>등록은 1분이면 끝납니다. 청약·계약 신청이 아니며 비용이 들지 않습니다.</p>
     <ol class="prereg-steps">
-            <li><strong>개인 또는 법인 선택 후 정보 입력</strong><span>개인: 이름·생년월일·휴대폰번호 / 법인: 회사명·담당자 이름·전화번호</span></li>
+            <li><strong>일반 또는 법인 선택 후 정보 입력</strong><span>일반: 이름·생년월일·휴대폰번호 / 법인: 법인명·담당자 이름·연락처·필요 개수</span></li>
             <li><strong>등록 완료 확인</strong><span>화면에 사전등록 고유번호가 표시됩니다. 계약 시 등록 확인에 쓰이니 보관해 주세요.</span></li>
             <li><strong>오픈 일정 안내</strong><span>오픈 일정이 정해지면 순차 안내드립니다.</span></li>
           </ol>
-    <p>개인은 본인 기준, 법인은 회사명·담당자 기준으로 등록합니다. 기업숙소·직원숙소 검토 법인도 등록할 수 있습니다.</p>
+    <p>일반은 본인 기준, 법인은 법인명·담당자 기준으로 등록합니다. 기업숙소·직원숙소 검토 법인도 등록할 수 있습니다.</p>
     <p>타입·호실 선택과 분양 조건은 분양공고 후 상담으로 안내됩니다.
             전화로 등록하시려면 <a href="tel:18333872">분양문의 1833-3872</a>로 연락 주십시오.</p>
   </div>
@@ -62,7 +62,7 @@
           <form id="prereg-form" data-source="wonsam-firstone.co.kr" novalidate>
             <fieldset class="prereg-segment">
               <legend>등록 구분</legend>
-              <label><input type="radio" name="type" value="personal" checked /><span>개인</span></label>
+              <label><input type="radio" name="type" value="personal" checked /><span>일반</span></label>
               <label><input type="radio" name="type" value="corporate" /><span>법인</span></label>
             </fieldset>
 
@@ -87,7 +87,7 @@
 
             <div data-prereg-group="corporate" hidden>
               <label class="prereg-field">
-                <span class="prereg-field__label">회사 이름 <b aria-hidden="true">*</b></span>
+                <span class="prereg-field__label">법인명 <b aria-hidden="true">*</b></span>
                 <input name="company" type="text" autocomplete="organization" maxlength="60" required />
                 <span class="prereg-field-error" aria-live="polite"></span>
               </label>
@@ -97,9 +97,15 @@
                 <span class="prereg-field-error" aria-live="polite"></span>
               </label>
               <label class="prereg-field">
-                <span class="prereg-field__label">담당자 전화번호 <b aria-hidden="true">*</b></span>
+                <span class="prereg-field__label">연락처 <b aria-hidden="true">*</b></span>
                 <input name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" required />
                 <span class="prereg-field__hint">유선·휴대폰 모두 가능합니다.</span>
+                <span class="prereg-field-error" aria-live="polite"></span>
+              </label>
+              <label class="prereg-field">
+                <span class="prereg-field__label">필요 개수 <b aria-hidden="true">*</b></span>
+                <input name="count" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="예: 10" required />
+                <span class="prereg-field__hint">필요한 호실 수를 숫자로 적어 주세요.</span>
                 <span class="prereg-field-error" aria-live="polite"></span>
               </label>
             </div>
@@ -117,7 +123,7 @@
                 <details>
                   <summary>내용 보기</summary>
                   <table>
-                    <tr><th scope="row">수집 항목</th><td>개인: 이름, 생년월일, 휴대폰번호<br />법인: 회사명, 담당자 이름, 담당자 전화번호</td></tr>
+                    <tr><th scope="row">수집 항목</th><td>일반: 이름, 생년월일, 휴대폰번호<br />법인: 법인명, 담당자 이름, 연락처, 필요 개수</td></tr>
                     <tr><th scope="row">이용 목적</th><td>사전고객 등록 확인(분양계약 시 등록 여부 확인 포함), 오픈 일정 안내</td></tr>
                     <tr><th scope="row">보유 기간</th><td>오픈 및 분양 일정 안내 및 이벤트 종료 시까지. 동의 철회 시 지체 없이 파기합니다.</td></tr>
                     <tr><th scope="row">처리 위탁</th><td>등록 정보 보관: Supabase(일본 소재 서버)<br />등록 완료 문자 발송: 솔라피(주)<br />담당자 접수 알림: Google(메일), 카카오(카카오톡)</td></tr>
