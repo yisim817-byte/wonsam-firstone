@@ -1,0 +1,115 @@
+/* ws-main.css — 원삼 퍼스트원(메인) WS-1226-MAIN 코드 그래픽. ws-lux3.css 다음에 읽는다.
+   색 · 글꼴은 ws-lux3.css 변수(--lx-*)를 그대로 쓴다. 새 색은 만들지 않는다. */
+
+/* 공통 */
+.mf-sec{padding-block:clamp(112px,11vw,176px)}
+.mf-kick{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;font-size:14px;font-weight:600;color:var(--lx-gold)}
+.mf-kick i{font:600 15px/1 var(--lx-serif);font-style:normal;letter-spacing:.04em}
+.mf-kick::after{content:"";flex:0 0 64px;height:1px;background:currentColor;opacity:.6;transform:translateY(-4px)}
+.mf-lead{margin-top:22px;font-size:18px;line-height:1.75;max-width:34em}
+.mf-sec h2{font-family:var(--lx-serif);font-weight:600;letter-spacing:-.04em;line-height:1.25}
+
+/* 1. 입지: 세 단계 지도 */
+.mf-map{margin:0}
+.mf-svg{display:block;width:100%;height:auto;aspect-ratio:1110/900;background:var(--lx-navy)}
+.mf-svg text{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.03em}
+.mf-svg .rl{font-size:300px;font-weight:600;fill:#E9E4D8}
+.mf-svg .rs{font-size:220px;font-weight:500;fill:#8D9AAD}
+.mf-svg .rg{font-size:340px;font-weight:700;fill:var(--lx-gold-l)}
+.mf-svg .cl{font-size:30px;font-weight:600;fill:var(--lx-ivory)}
+.mf-svg .cs{font-size:20px;font-weight:600;fill:#AEB8C5}
+.mf-svg .cg{font-size:30px;font-weight:700;fill:var(--lx-gold-l)}
+.mf-svg .el{font-size:4.6px;font-weight:700;fill:var(--lx-navy)}
+.mf-svg .eg{font-size:4.2px;font-weight:600;fill:var(--lx-ivory)}
+.mf-svg .ed{font-size:3.6px;font-weight:600;fill:var(--lx-gold-l)}
+.mf-cap{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:12px;color:#8D9AAD}
+.mf-steps{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid rgba(230,205,149,.28)}
+.mf-steps li{border-bottom:1px solid rgba(230,205,149,.28)}
+.mf-steps button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px 1fr;gap:6px 12px;padding:18px 0;width:100%}
+.mf-steps button i{grid-row:span 2;font:600 22px/1.2 var(--lx-serif);font-style:normal;color:#6C7A8E}
+.mf-steps button b{font-size:17px;font-weight:600;color:#fff}
+.mf-steps button span{font-size:15px;line-height:1.6;color:#AEB8C5}
+.mf-steps button[aria-pressed=true] :is(i,b){color:var(--lx-gold-l)}
+.mf-steps button:focus-visible{outline:2px solid var(--lx-gold-l);outline-offset:4px}
+.lx-map .wp-in:has(.mf-map){align-items:center}
+
+/* 2. 상업용지 */
+.mf-land{background:var(--lx-ivory)}
+.mf-land h2{font-size:clamp(36px,3.6vw,56px);color:var(--lx-navy)}
+.mf-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,104px);align-items:end}
+.mf-big{font:600 clamp(88px,10vw,148px)/1 var(--lx-serif);letter-spacing:-.05em;color:var(--lx-navy);margin-top:40px}
+.mf-big small{font-size:.36em;margin-left:6px;letter-spacing:-.02em}
+.mf-bars{list-style:none;margin:0;padding:0}
+.mf-bars li{display:grid;grid-template-columns:minmax(150px,13em) 1fr 64px;align-items:center;gap:18px;padding:13px 0;border-bottom:1px solid var(--lx-line);font-size:15px}
+.mf-bars li:first-child{border-top:2px solid var(--lx-navy)}
+.mf-bar{height:10px;position:relative}
+.mf-bar i{position:absolute;inset:0 auto 0 0;width:var(--v);background:#B9B1A0;transform-origin:left center}
+.mf-bars b{font:600 17px/1 var(--lx-serif);text-align:right;color:var(--lx-navy)}
+.mf-bars li.me{font-weight:700;color:var(--lx-navy)}
+.mf-bars li.me .mf-bar i{background:var(--lx-gold)}
+.mf-bars li.me b{color:var(--brass)}
+.mf-comp{display:grid;grid-template-columns:repeat(3,1fr);margin:48px 0 0;border-top:1px solid var(--lx-navy)}
+.mf-comp div{padding:18px 18px 0 0}
+.mf-comp dt{font-size:13px;color:var(--mute)}
+.mf-comp dd{margin:6px 0 0;font:600 30px/1.3 var(--lx-serif);color:var(--lx-navy)}
+
+/* 3. 층 그림 */
+.mf-stackwrap{display:flex;align-items:center}
+.mf-stack{display:block;width:100%;height:auto}
+
+/* 4. 작은 집 */
+.mf-why{background:var(--lx-ivory)}
+.mf-why h2{font-size:clamp(36px,3.6vw,56px);color:var(--lx-navy)}
+.mf-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:56px}
+.mf-card{border-top:2px solid var(--lx-navy);padding-top:22px}
+.mf-card h3{font-size:17px;font-weight:700;color:var(--lx-navy)}
+.mf-card p{font-size:15px;line-height:1.65}
+.mf-card svg{display:block;width:100%;height:auto;margin:16px 0 8px}
+.mf-num{font:600 clamp(40px,4vw,58px)/1.1 var(--lx-serif)!important;letter-spacing:-.04em;color:var(--lx-navy);margin:18px 0 6px}
+.mf-num small{font-size:.42em;margin-left:4px}
+.mf-seg{display:flex;height:14px;margin:22px 0 10px}
+.mf-seg i{display:block;height:100%;transform-origin:left center}
+.mf-seg i:nth-child(1){background:var(--lx-navy);flex:40}
+.mf-seg i:nth-child(2){background:var(--lx-gold);flex:5.5}
+.mf-seg i:nth-child(3){background:#B9B1A0;flex:2}
+.mf-legend{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.9}
+.mf-legend li::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;background:var(--c)}
+
+/* 5. 일정 레일 */
+.mf-railband{background:var(--lx-navy);color:#E9E4D8;padding-block:clamp(88px,8vw,128px)}
+.mf-railband .mf-lead{color:#E9E4D8}
+.mf-railband .wp-note{color:#9AA6B6}
+.mf-railband svg{display:block;width:100%;height:auto;margin-top:48px}
+
+/* ws-premium.css 의 .wp p · .wp h2 · .wp dl { margin:0 } 이 위 여백을 지우므로 같은 값을 .wp 로 다시 건다 */
+.wp .mf-kick{margin-bottom:22px}
+.wp .mf-lead{margin-top:22px;word-break:keep-all;text-wrap:pretty}
+.wp .mf-big{margin-top:40px}
+.wp .mf-comp{margin-top:48px}
+.wp .mf-num{margin:18px 0 6px}
+.wp :is(.mf-land,.mf-railband) .wp-note{margin-top:22px}
+.wp .mf-card .wp-note{margin-top:10px;font-size:13px}
+
+@media (max-width:900px){
+  .mf-g,.mf-cards{grid-template-columns:1fr}
+  .wp-floor:has(.mf-stackwrap){grid-template-columns:1fr!important;gap:32px}
+  .wp-floor:has(.mf-stackwrap) .wp-flist{min-height:0!important;grid-template-rows:auto}
+  .wp-floor:has(.mf-stackwrap) .wp-flist>div:not(.g){padding-bottom:24px}
+  .mf-stackwrap{max-width:520px}
+  .mf-railband .wp-in{overflow-x:auto}
+  .mf-railband svg{min-width:760px}
+}
+@media (max-width:600px){
+  .mf-svg .rl{font-size:470px}.mf-svg .rs{font-size:350px}.mf-svg .rg{font-size:560px}.mf-svg .hm{display:none}
+  .mf-svg .cl{font-size:36px}.mf-svg .cs{font-size:32px}.mf-svg .cg{font-size:44px}
+  .mf-svg .el{font-size:7px}.mf-svg .eg{font-size:6px}.mf-svg .ed{font-size:4px}
+  .mf-bars li{grid-template-columns:1fr 52px;gap:6px 12px}.mf-bar{grid-column:1/-1;grid-row:2}
+  .mf-comp{grid-template-columns:1fr}
+  .mf-cap{flex-direction:column;gap:4px}
+}
+@media (max-width:429px){
+  .wp .mf-land .mf-lead{padding-right:24px} /* 폰 폭에서 E2-1 이 줄 끝에서 끊기지 않게 */
+}
+@media (prefers-reduced-motion:reduce){
+  .mf-map *,.mf-stack *,.mf-bars *,.mf-seg *{transition:none!important;animation:none!important}
+}
